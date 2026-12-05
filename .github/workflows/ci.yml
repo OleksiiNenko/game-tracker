@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  quality:
-    name: PHP style, tests and build
+  backend:
+    name: Backend (PHP)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -25,27 +25,56 @@ jobs:
           extensions: pdo_sqlite, pcntl, posix
           coverage: none
 
+      - name: Install Composer dependencies
+        id: composer
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Check PHP style
+        run: vendor/bin/pint --test
+
+      - name: Run Laravel unit and feature tests
+        if: "!cancelled() && steps.composer.outcome == 'success'"
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+
+  frontend:
+    name: Frontend (React)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
 
-      - name: Install dependencies
-        run: |
-          composer install --no-interaction --prefer-dist
-          npm ci
+      - run: npm ci
 
-      - name: Check PHP style
-        run: vendor/bin/pint --test
+      - name: Run React tests
+        run: npm test
+
+  build:
+    name: Frontend build
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
 
       - name: Build frontend
         run: npm run build
-
-      - name: Run unit and feature tests
-        run: |
-          cp .env.example .env
-          php artisan key:generate
-          php artisan test
 
       - name: Package frontend build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -54,3 +83,20 @@ jobs:
           name: game-tracker-frontend-${{ github.sha }}
           path: public/build/
           if-no-files-found: error
+
+  quality:
+    name: PHP style, tests and build
+    needs: [backend, frontend, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all checks to pass
+        env:
+          BACKEND_RESULT: ${{ needs.backend.result }}
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+        run: |
+          printf 'Backend: %s\nFrontend: %s\nBuild: %s\n' "$BACKEND_RESULT" "$FRONTEND_RESULT" "$BUILD_RESULT"
+          test "$BACKEND_RESULT" = success &&
+            test "$FRONTEND_RESULT" = success &&
+            test "$BUILD_RESULT" = success

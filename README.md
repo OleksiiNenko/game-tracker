@@ -43,6 +43,6 @@ Run `php artisan test` to execute the Laravel test suite. The API tests run agai
 
 ## Continuous integration
 
-GitHub Actions checks PHP style with Laravel Pint, builds the React frontend, and runs the unit and feature tests for pull requests targeting `main`. To apply PHP style fixes locally, run `vendor/bin/pint`.
+GitHub Actions reports **Backend (PHP)**, **Frontend (React)**, and **Frontend build** separately. The backend runs Laravel Pint and the Laravel test suite. The frontend runs Vitest with React Testing Library. The build runs after both jobs pass. On `main`, GitHub Actions uploads the compiled files from `public/build/` as an artifact.
 
-Make the **PHP style, tests and build** check required in the GitHub rules for `main` to enforce it before merging. Successful runs on `main` upload the compiled frontend from `public/build/` as a downloadable artifact.
+The required **PHP style, tests and build** check passes only when all three jobs succeed. To run the React tests locally, use `npm test`. To apply PHP style fixes, run `vendor/bin/pint`.
