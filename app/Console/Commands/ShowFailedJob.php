@@ -32,15 +32,15 @@ class ShowFailedJob extends Command
             ->first();
 
         if ($failedJob) {
-            $this->info("Failed Job Details:");
-            $this->line("UUID: " . $failedJob->uuid);
-            $this->line("Connection: " . $failedJob->connection);
-            $this->line("Queue: " . $failedJob->queue);
-            $this->line("Payload: " . $failedJob->payload);
-            $this->line("Exception: " . $failedJob->exception);
-            $this->line("Failed At: " . $failedJob->failed_at);
+            $this->info('Failed Job Details:');
+            $this->line('UUID: '.$failedJob->uuid);
+            $this->line('Connection: '.$failedJob->connection);
+            $this->line('Queue: '.$failedJob->queue);
+            $this->line('Payload: '.$failedJob->payload);
+            $this->line('Exception: '.$failedJob->exception);
+            $this->line('Failed At: '.$failedJob->failed_at);
         } else {
-            $this->error("No failed job found with UUID: " . $uuid);
+            $this->error('No failed job found with UUID: '.$uuid);
         }
 
         return self::SUCCESS;

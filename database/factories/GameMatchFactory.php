@@ -17,7 +17,7 @@ class GameMatchFactory extends Factory
     public function definition(): array
     {
         return [
-            'server_name' => ucwords($this->faker->word) . ' Server',
+            'server_name' => ucwords($this->faker->word).' Server',
             'map' => ucwords($this->faker->word),
             'status' => $this->faker->randomElement(['active', 'finished']),
             'started_at' => $this->faker->dateTimeBetween('-2 hours', 'now'),

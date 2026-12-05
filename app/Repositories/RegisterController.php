@@ -10,18 +10,18 @@ class RegisterController
     public function register(Request $request, RegistrationService $service)
     {
         $validated = $request->validate([
-            "name" => "required",
-            "email" => "required|email|unique:users",
-            "password" => "required|min:6"
+            'name' => 'required',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|min:6',
         ]);
 
-        $validated["password"] = bcrypt($validated["password"]);
+        $validated['password'] = bcrypt($validated['password']);
 
         $user = $service->register($validated);
 
         return response()->json([
-            "message" => "User created",
-            "user" => $user
+            'message' => 'User created',
+            'user' => $user,
         ]);
     }
 }

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class GameMatch extends Model
 {
     use HasFactory;
+
     protected $fillable = ['server_name', 'map', 'status', 'started_at', 'ended_at'];
 
     protected $casts = [

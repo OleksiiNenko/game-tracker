@@ -16,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
         $this->app->bind(WeatherService::class, function ($app) {
-            return new WeatherService();
+            return new WeatherService;
         });
     }
 
