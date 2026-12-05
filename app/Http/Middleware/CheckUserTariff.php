@@ -19,23 +19,21 @@ class CheckUserTariff
     /**
      * Handle an incoming request.
      *
-     * @param  (Request) $request : (Response)  $next
+     * @param  (Request)  $request  : (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
 
-        if (!$request->user()) {
+        if (! $request->user()) {
             return response('Unauthorized.', Response::HTTP_UNAUTHORIZED);
         }
 
         $tariffStatus = $this->userRepository->getTariffStatus($user);
 
         if ($tariffStatus !== 'active') {
-           return redirect('/payment', 301);
+            return redirect('/payment', 301);
         }
-
-
 
         return $next($request);
     }

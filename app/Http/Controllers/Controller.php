@@ -7,11 +7,9 @@ use App\Services\WeatherService;
 
 abstract class Controller
 {
-
     public function __construct(
         public readonly WeatherService $weatherService
-    )
-    {}
+    ) {}
 
     public function get()
     {

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Player extends Model
 {
     use HasFactory;
+
     protected $fillable = ['username', 'avatar_url', 'level', 'experience'];
 
     public function matches()

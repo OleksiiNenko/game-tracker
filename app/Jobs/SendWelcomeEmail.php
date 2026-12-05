@@ -13,7 +13,9 @@ class SendWelcomeEmail implements ShouldQueue
     use Queueable;
 
     public int $tries = 3;
+
     public int $timeout = 10;
+
     private string $email;
 
     /**
@@ -37,6 +39,6 @@ class SendWelcomeEmail implements ShouldQueue
      */
     public function handle(): void
     {
-        Mail::to($this->email)->send(new WelcomeMail());
+        Mail::to($this->email)->send(new WelcomeMail);
     }
 }

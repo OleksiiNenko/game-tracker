@@ -40,3 +40,9 @@ Open [Game Tracker](http://127.0.0.1:8000/). The seeder creates 20 players and 1
 | `GET /api/players/{id}` | A player and their match history |
 
 Run `php artisan test` to execute the Laravel test suite. The API tests run against an in-memory SQLite database.
+
+## Continuous integration
+
+GitHub Actions checks PHP style with Laravel Pint, builds the React frontend, and runs the unit and feature tests for pull requests targeting `main`. To apply PHP style fixes locally, run `vendor/bin/pint`.
+
+Make the **PHP style, tests and build** check required in the GitHub rules for `main` to enforce it before merging. Successful runs on `main` upload the compiled frontend from `public/build/` as a downloadable artifact.

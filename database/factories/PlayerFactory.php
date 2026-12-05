@@ -18,7 +18,7 @@ class PlayerFactory extends Factory
     {
         return [
             'username' => $this->faker->unique()->userName(),
-            'avatar_url' => 'https://api.dicebear.com/7.x/avataaars/svg?seed=' . $this->faker->unique()->word(),
+            'avatar_url' => 'https://api.dicebear.com/7.x/avataaars/svg?seed='.$this->faker->unique()->word(),
             'level' => $this->faker->numberBetween(1, 100),
             'experience' => $this->faker->numberBetween(0, 10000),
         ];

@@ -14,6 +14,7 @@ class SendWelcomeEmailCommand extends Command
      * @var string
      */
     protected $signature = 'email:send-welcome {userId}';
+
     protected $description = 'Send mail to user';
 
     /**
@@ -27,7 +28,7 @@ class SendWelcomeEmailCommand extends Command
             ->onQueue('emails')      // отдельная очередь
             ->delay(now()->addSeconds(3));
 
-        $this->info('Email sent to ' . $user->email);
+        $this->info('Email sent to '.$user->email);
 
         return self::SUCCESS;
     }
